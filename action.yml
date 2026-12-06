@@ -1,0 +1,57 @@
+name: "x402-ci-gate"
+description: "Enforce integer-only settlement math, secret hygiene, LICENSE/SECURITY.md presence, and optional BigInt receipt validation."
+author: "UnyKorn LLC"
+
+inputs:
+  path:
+    description: "Repository root directory to validate"
+    required: false
+    default: "."
+  settlement-paths:
+    description: "Comma-separated relative paths (directories or files) to scan for floating-point patterns"
+    required: false
+    default: "src,contracts,lib"
+  receipt:
+    description: "Optional path to a JSON receipt file for BigInt atomic amount validation"
+    required: false
+    default: ""
+  require-governance:
+    description: "Require LICENSE and SECURITY.md files (true or false)"
+    required: false
+    default: "true"
+
+outputs:
+  passed:
+    description: "Whether all gate checks passed (true or false)"
+    value: ${{ steps.run-gate.outputs.passed }}
+  summary:
+    description: "Concise gate result summary"
+    value: ${{ steps.run-gate.outputs.summary }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Execute x402-ci-gate
+      id: run-gate
+      shell: bash
+      run: |
+        set +e
+        ARGS=(
+          "--path" "${{ inputs.path }}"
+          "--settlement-paths" "${{ inputs.settlement-paths }}"
+          "--require-governance" "${{ inputs.require-governance }}"
+        )
+        if [ -n "${{ inputs.receipt }}" ]; then
+          ARGS+=("--receipt" "${{ inputs.receipt }}")
+        fi
+        OUTPUT=$(node "${{ github.action_path }}/bin/cli.mjs" "${ARGS[@]}" --json)
+        EXIT_CODE=$?
+        echo "$OUTPUT"
+        if [ "$EXIT_CODE" -eq 0 ]; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+          echo "summary=x402-ci-gate passed" >> "$GITHUB_OUTPUT"
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+          echo "summary=x402-ci-gate failed" >> "$GITHUB_OUTPUT"
+        fi
+        exit "$EXIT_CODE"
