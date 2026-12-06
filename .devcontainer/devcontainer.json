@@ -1,0 +1,12 @@
+{
+  "name": "x402-ci-gate",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "node --test && node bin/cli.mjs --path . --settlement-paths src,bin",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}

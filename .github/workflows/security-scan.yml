@@ -1,0 +1,45 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  security-scan:
+    name: Secret Hygiene Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Secret pattern scan
+        shell: bash
+        run: |
+          ! git grep -n -i -E "(sk_live_|sk_test_|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|EC|OPENSSH|DSA) PRIVATE KEY)" -- . ':(exclude).github/workflows/security-scan.yml' || (echo "Potential secret detected in repository!" && exit 1)
+          echo "Secret pattern scan passed."
+
+      - name: Enforce zero emojis in repository
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          emoji_re = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+          bad = []
+          for p in pathlib.Path(".").rglob("*"):
+              if p.is_file() and ".git" not in p.parts:
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  if emoji_re.search(txt):
+                      bad.append(str(p))
+          if bad:
+              print("Emoji detected in:", bad)
+              sys.exit(1)
+          print("Zero-emoji policy passed.")
+          PY

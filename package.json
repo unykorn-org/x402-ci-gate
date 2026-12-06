@@ -1,0 +1,35 @@
+{
+  "name": "x402-ci-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency CI/CD gate, GitHub Action, and CLI enforcing non-custodial integer math, secret hygiene, and governance files",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "x402-ci-gate": "bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gate": "node bin/cli.mjs --path . --settlement-paths src,bin"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unykorn-org/x402-ci-gate.git"
+  },
+  "homepage": "https://unykorn.org",
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "l402",
+    "ci",
+    "github-action",
+    "security",
+    "non-custodial",
+    "bigint"
+  ]
+}
