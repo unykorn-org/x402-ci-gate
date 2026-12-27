@@ -3,7 +3,7 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/unykorn-org/x402-ci-gate)
 [![CI](https://github.com/unykorn-org/x402-ci-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/unykorn-org/x402-ci-gate/actions/workflows/ci.yml)
 [![Security Scan](https://github.com/unykorn-org/x402-ci-gate/actions/workflows/security-scan.yml/badge.svg)](https://github.com/unykorn-org/x402-ci-gate/actions/workflows/security-scan.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: all rights reserved](https://img.shields.io/badge/License-all%20rights%20reserved-blue.svg)](LICENSE)
 
 Zero-dependency CI/CD gate, composite GitHub Action, and Node.js 22 ESM CLI enforcing UnyKorn institutional invariants across settlement repositories.
 
